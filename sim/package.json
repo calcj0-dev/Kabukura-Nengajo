@@ -1,0 +1,1 @@
+{ "name": "baka121-sim", "private": true, "type": "module", "description": "株クラ年賀状メーカー：タイプ判定の参照実装とデータの確かめ", "scripts": { "validate": "node validate.mjs > validate_result.md" } }

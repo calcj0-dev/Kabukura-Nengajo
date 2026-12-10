@@ -1,15 +1,10 @@
 // 文言の取り出し（設計書 4章）。言語は起動時に1回だけ決める。公開時は常に ja（C7）
 // キーは JSON の入れ子を . でつないだもの（例：start.heading）
 
-import ja from '../data/i18n/ja.json';
+import { messagesByLocale, type Locale } from '../data';
+import { lookup, type MessageTree } from './lookup';
 
-export type Locale = 'ja';
-
-type Tree = { [key: string]: string | Tree };
-
-const messagesByLocale: Record<Locale, Tree> = { ja };
-
-let messages: Tree = messagesByLocale.ja;
+let messages: MessageTree = messagesByLocale.ja;
 
 export function setLocale(next: Locale): void {
   messages = messagesByLocale[next];
@@ -25,7 +20,6 @@ export function format(template: string, vars: Vars = {}): string {
 
 /** キーの文言を引く。見つからなければキーをそのまま返す */
 export function t(key: string, vars?: Vars): string {
-  let node: string | Tree | undefined = messages;
-  for (const part of key.split('.')) node = typeof node === 'object' ? node[part] : undefined;
-  return typeof node === 'string' ? format(node, vars) : key;
+  const text = lookup(messages, key);
+  return text === undefined ? key : format(text, vars);
 }
