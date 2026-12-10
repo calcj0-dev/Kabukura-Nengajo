@@ -1,14 +1,26 @@
 import './style.css';
-import { setLocale, t } from './i18n';
-import { h } from './ui/dom';
-import { APP_VERSION } from './version';
+import { setLocale } from './i18n';
+import { session } from './session';
+import { createApp, type ScreenName } from './ui/app';
+import { cardScreen } from './ui/screens/card';
+import { cardsScreen } from './ui/screens/cards';
+import { quizScreen } from './ui/screens/quiz';
+import { revealScreen } from './ui/screens/reveal';
+import { startScreen } from './ui/screens/start';
 
 setLocale('ja');
 
-// #1 の空ページ：右上にバージョンだけを出す。画面は #3 で作る
 const root = document.querySelector<HTMLElement>('#app');
 if (root) {
-  root.append(
-    h('div', { className: 'top-bar' }, [h('span', { className: 'version', text: t('start.version', { version: APP_VERSION }) })]),
-  );
+  const app = createApp(root, { start: startScreen, quiz: quizScreen, cards: cardsScreen, reveal: revealScreen, card: cardScreen });
+  app.go('start');
+
+  // 開発用：?screen=reveal&a=3231013 のように、答えを入れて画面を直接開く（公開版では無視する）
+  if (import.meta.env.DEV) {
+    const q = new URLSearchParams(location.search);
+    const a = q.get('a');
+    if (a) session.answers = [...a].map(Number);
+    const screen = q.get('screen') as ScreenName | null;
+    if (screen) app.go(screen);
+  }
 }

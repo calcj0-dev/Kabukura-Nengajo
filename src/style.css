@@ -1,11 +1,17 @@
-/* 見た目の細部は #3・#4 で決める（U2） */
+/* 見た目【案】：白地に赤と金（設計書 6章）。細部は #4 のあとスマホで確認（U2） */
 :root {
-  --bg: #ffffff;
-  --surface: #f7f3ee;
-  --text: #1a1f2b;
-  --text-sub: #6b6f7a;
+  --bg: #fffdf9;
+  --surface: #f4eee6;
+  --text: #2a1f1b;
+  --text-sub: #7a6d66;
+  --red: #c4302b;
+  --red-dark: #9e231f;
+  --gold: #b8892b;
+  --gold-soft: #f3e6c8;
+  --line: #eadfd2;
   --app-width: 480px;
-  --gutter: 24px;
+  --gutter: 20px;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
   color-scheme: light;
 }
 
@@ -22,6 +28,7 @@ body {
   font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #app {
@@ -29,18 +36,359 @@ body {
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--bg);
-  padding: env(safe-area-inset-top) var(--gutter) 16px;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
 }
 
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter) calc(16px + env(safe-area-inset-bottom));
+  animation: fade-in 0.25s ease-out;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+/* ---- 共通の部品 ---- */
 .top-bar {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   gap: 8px;
   min-height: 52px;
 }
 
+.top-left {
+  flex: 1;
+}
+
 .version {
   font-size: 12px;
   color: var(--text-sub);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--red-dark);
+}
+
+.link {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  color: var(--red-dark);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sheep {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* ---- S1 スタート ---- */
+.start-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.start-heading {
+  font-family: var(--serif);
+  font-size: clamp(24px, 7vw, 30px);
+  line-height: 1.4;
+}
+
+.start-sheep {
+  width: min(62vw, 240px);
+}
+
+.start-sub {
+  color: var(--text-sub);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.credit .link {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+/* ---- S2 質問 ---- */
+.back {
+  font-size: 15px;
+}
+
+.quiz-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.progress {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.2s;
+}
+
+.question {
+  font-size: clamp(21px, 6vw, 25px);
+  line-height: 1.45;
+  margin: 12px 0 8px;
+  min-height: 2.9em;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-option {
+  min-height: 64px;
+  background: #fff;
+  border: 2px solid var(--line);
+  text-align: left;
+  font-weight: 600;
+}
+
+.btn-option.chosen {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ---- S3 ふりかえりカード ---- */
+.cards-host {
+  flex: 1;
+  display: flex;
+  padding-bottom: 8px;
+}
+
+.flip-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 24px;
+  border: 0;
+  border-radius: 24px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  animation: card-in 0.35s ease-out;
+}
+
+.flip-card.c1 {
+  background: linear-gradient(160deg, #c4302b, #8f1f1b);
+}
+
+.flip-card.c2 {
+  background: linear-gradient(160deg, #2f4f7a, #1c2f4d);
+}
+
+.flip-card.c3 {
+  background: linear-gradient(160deg, #b8892b, #7d5a14);
+}
+
+.flip-card > span {
+  display: block;
+  animation: rise 0.5s ease-out both;
+}
+
+.card-count {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.card-main {
+  font-size: clamp(22px, 6.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.5;
+  animation-delay: 0.1s !important;
+}
+
+.big-num {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(48px, 15vw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.card-punch {
+  font-size: 18px;
+  line-height: 1.6;
+  animation-delay: 0.35s !important;
+}
+
+.card-note {
+  margin-top: auto;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.card-next {
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+/* ---- S4 タイプ発表（S5 の仮画面も同じ並び） ---- */
+.reveal-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.reveal-lead {
+  color: var(--text-sub);
+  animation: rise 0.5s ease-out both;
+}
+
+.reveal-name {
+  font-family: var(--serif);
+  font-size: clamp(26px, 8vw, 34px);
+  line-height: 1.35;
+  color: var(--red);
+  animation: rise 0.5s 0.3s ease-out both;
+}
+
+.reveal-name small {
+  display: block;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.reveal-sheep {
+  width: min(62vw, 260px);
+  animation: pop 0.5s 0.6s ease-out both;
+}
+
+.reveal-line {
+  font-size: 17px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--gold-soft);
+  animation: rise 0.5s 0.9s ease-out both;
+}
+
+.reveal-main .btn {
+  margin-top: 8px;
+}
+
+/* ---- 動き ---- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
