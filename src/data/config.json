@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "year": {
+    "looksBack": 2026,
+    "newYear": 2027,
+    "zodiac": "未"
+  },
+  "questions": [
+    {
+      "id": "q1_check",
+      "options": [
+        {
+          "id": "q1_check_0",
+          "points": {
+            "sleepless": 3,
+            "panic": 1,
+            "early": 1
+          }
+        },
+        {
+          "id": "q1_check_1",
+          "points": {
+            "herd": 1,
+            "wolf": 1
+          }
+        },
+        {
+          "id": "q1_check_2",
+          "points": {
+            "herd": 1,
+            "gachiho": 1
+          }
+        },
+        {
+          "id": "q1_check_3",
+          "points": {
+            "gachiho": 2,
+            "lost": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2_crash",
+      "options": [
+        {
+          "id": "q2_crash_0",
+          "points": {
+            "panic": 3,
+            "early": 1
+          }
+        },
+        {
+          "id": "q2_crash_1",
+          "points": {
+            "wolf": 3,
+            "sleepless": 1
+          }
+        },
+        {
+          "id": "q2_crash_2",
+          "points": {
+            "gachiho": 2,
+            "herd": 1
+          }
+        },
+        {
+          "id": "q2_crash_3",
+          "points": {
+            "lost": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3_blunder",
+      "options": [
+        {
+          "id": "q3_blunder_0",
+          "points": {
+            "sheared": 3,
+            "sleepless": 1
+          }
+        },
+        {
+          "id": "q3_blunder_1",
+          "points": {
+            "early": 3
+          }
+        },
+        {
+          "id": "q3_blunder_2",
+          "points": {
+            "panic": 2,
+            "lost": 1
+          }
+        },
+        {
+          "id": "q3_blunder_3",
+          "points": {
+            "gachiho": 1,
+            "wolf": 1,
+            "herd": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4_main",
+      "options": [
+        {
+          "id": "q4_main_0",
+          "points": {
+            "sleepless": 1,
+            "wolf": 1,
+            "sheared": 1,
+            "early": 1
+          }
+        },
+        {
+          "id": "q4_main_1",
+          "points": {
+            "herd": 3,
+            "gachiho": 1
+          }
+        },
+        {
+          "id": "q4_main_2",
+          "points": {
+            "lost": 2
+          }
+        },
+        {
+          "id": "q4_main_3",
+          "points": {
+            "lost": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5_result",
+      "options": [
+        {
+          "id": "q5_result_0",
+          "points": {
+            "wolf": 1,
+            "gachiho": 1,
+            "herd": 1
+          }
+        },
+        {
+          "id": "q5_result_1",
+          "points": {
+            "lost": 1,
+            "early": 1
+          }
+        },
+        {
+          "id": "q5_result_2",
+          "points": {
+            "sheared": 2,
+            "panic": 1
+          }
+        },
+        {
+          "id": "q5_result_3",
+          "points": {
+            "sheared": 2,
+            "sleepless": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6_word",
+      "options": [
+        {
+          "id": "q6_word_0",
+          "points": {
+            "gachiho": 2,
+            "herd": 1
+          }
+        },
+        {
+          "id": "q6_word_1",
+          "points": {
+            "panic": 2,
+            "early": 1
+          }
+        },
+        {
+          "id": "q6_word_2",
+          "points": {
+            "wolf": 1,
+            "sheared": 2
+          }
+        },
+        {
+          "id": "q6_word_3",
+          "points": {
+            "wolf": 1,
+            "sleepless": 1,
+            "sheared": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7_up",
+      "options": [
+        {
+          "id": "q7_up_0",
+          "points": {
+            "sleepless": 1,
+            "wolf": 1
+          }
+        },
+        {
+          "id": "q7_up_1",
+          "points": {
+            "herd": 2
+          }
+        },
+        {
+          "id": "q7_up_2",
+          "points": {
+            "early": 2
+          }
+        },
+        {
+          "id": "q7_up_3",
+          "points": {
+            "gachiho": 1,
+            "lost": 1
+          }
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "sleepless",
+      "art": "sheep_base",
+      "prop": "sleepless"
+    },
+    {
+      "id": "gachiho",
+      "art": "sheep_base",
+      "prop": "gachiho"
+    },
+    {
+      "id": "herd",
+      "art": "sheep_base",
+      "prop": "herd"
+    },
+    {
+      "id": "panic",
+      "art": "sheep_base",
+      "prop": "panic"
+    },
+    {
+      "id": "wolf",
+      "art": "sheep_base",
+      "prop": "wolf"
+    },
+    {
+      "id": "sheared",
+      "art": "sheep_base",
+      "prop": "sheared"
+    },
+    {
+      "id": "early",
+      "art": "sheep_base",
+      "prop": "early"
+    },
+    {
+      "id": "lost",
+      "art": "sheep_base",
+      "prop": "lost"
+    }
+  ],
+  "tieBreak": "typesOrder",
+  "cards": [
+    {
+      "id": "card1",
+      "fromQuestion": "q1_check"
+    },
+    {
+      "id": "card2",
+      "fromQuestion": "q2_crash"
+    },
+    {
+      "id": "card3",
+      "fromQuestion": "q6_word"
+    }
+  ],
+  "resolutions": [
+    "r_nolook",
+    "r_grip",
+    "r_nohigh",
+    "r_nisa"
+  ],
+  "art": {
+    "sheep_base": "assets/sheep_base.png",
+    "sheep_lost": "assets/sheep_lost.png",
+    "lostUsesOriginal": true
+  },
+  "cardSizes": {
+    "landscape": {
+      "w": 1200,
+      "h": 675,
+      "use": "share"
+    },
+    "postcard": {
+      "w": 1181,
+      "h": 1748,
+      "use": "save"
+    }
+  },
+  "nameInput": false,
+  "sounds": {
+    "enabledByDefault": false,
+    "select": "pon",
+    "flip": "shu",
+    "reveal": "koto",
+    "done": "chan"
+  },
+  "hashtag": "株クラ年賀状",
+  "storageKey": "baka121.v1",
+  "links": {
+    "portal": "https://app-lab-rust.vercel.app/?utm_source=bakage&utm_medium=tool&utm_campaign=baka121",
+    "tameru": "https://tameru-lovat.vercel.app/?utm_source=bakage&utm_medium=tool&utm_campaign=baka121",
+    "follow": "https://x.com/shooojp19"
+  }
+}
