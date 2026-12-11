@@ -1,7 +1,7 @@
 // T-03 ふりかえりカード（設計書 1.4・7.1）：各答えで正しい文が出る
 import { describe, expect, it } from 'vitest';
 import { config } from '../src/data';
-import { cardKeys } from '../src/core/cards';
+import { cardKeys, cardPeeks } from '../src/core/cards';
 import { t } from '../src/i18n';
 
 const texts = (answers: number[]) => cardKeys(answers, config).map((k) => t(k));
@@ -30,5 +30,10 @@ describe('T-03 ふりかえりカード', () => {
         expect(s, `card ${i + 1}, option ${a}`).not.toMatch(/^cards\./);
       }
     }
+  });
+
+  it('のぞくひつじの小物が答えに合わせて変わる（設定 cards[].peek）', () => {
+    expect(cardPeeks([0, 0, 0, 0, 0, 0, 0], config)).toEqual(['sleepless', 'panic', 'gachiho']);
+    expect(cardPeeks([2, 3, 0, 0, 0, 3, 0], config)).toEqual(['none', 'lost', 'wolf']);
   });
 });

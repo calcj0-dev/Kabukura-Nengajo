@@ -45,7 +45,11 @@ export function validateData(config: Config, messages: MessageTree): string[] {
   for (const c of config.cards ?? []) {
     const q = questions.find((x) => x.id === c.fromQuestion);
     check(q, `cards.${c.id}: unknown question ${c.fromQuestion}`);
-    for (const o of q?.options ?? []) check(has(`cards.${c.id}.${o.id}`), `cards.${c.id}.${o.id} missing`);
+    for (const o of q?.options ?? []) {
+      check(has(`cards.${c.id}.${o.id}`), `cards.${c.id}.${o.id} missing`);
+      const peek = c.peek?.[o.id];
+      check(peek === 'none' || typeIds.includes(peek ?? ''), `cards.${c.id}.peek.${o.id}: must be a type id or none`);
+    }
   }
 
   check(config.resolutions?.length === RESOLUTIONS, `resolutions: ${RESOLUTIONS} items`);

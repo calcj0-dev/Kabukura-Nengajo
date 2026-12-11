@@ -57,4 +57,10 @@ describe('T-01 データの検査', () => {
     (m.start as unknown as Record<string, string>).sub = 'Your 2026 Wrapped';
     expect(validateData(config, m as unknown as MessageTree)).toContain('messages must not contain Spotify / Wrapped');
   });
+
+  it('のぞくひつじの小物が存在しないタイプだと止まる', () => {
+    const c = clone(config);
+    c.cards[0]!.peek.q1_check_2 = 'unicorn';
+    expect(() => assertValid(c, ja)).toThrow(/cards\.card1\.peek\.q1_check_2/);
+  });
 });

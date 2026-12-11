@@ -5,7 +5,8 @@ export type TypeId = string;
 export type Option = { id: string; points: Record<TypeId, number> };
 export type Question = { id: string; options: Option[] };
 export type SheepType = { id: TypeId; art: string; prop: string };
-export type Card = { id: string; fromQuestion: string };
+/** peek：答えごとに、カードの隅からのぞくひつじの小物（タイプの id。none は小物なし） */
+export type Card = { id: string; fromQuestion: string; peek: Record<string, string> };
 export type Size = { w: number; h: number; use: string };
 
 export type Config = {

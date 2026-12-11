@@ -238,21 +238,29 @@ button {
   flex: 1;
   display: flex;
   padding-bottom: 8px;
+  perspective: 1200px;
 }
 
 .flip-card {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  padding: 32px 24px;
+  align-items: center;
+  padding: 22px 24px 20px;
   border: 0;
   border-radius: 24px;
   color: #fff;
-  text-align: left;
+  text-align: center;
+  overflow: hidden;
   cursor: pointer;
-  animation: card-in 0.35s ease-out;
+  animation: flip-in 0.3s ease-out;
+  transition: transform 0.18s ease-in, opacity 0.18s ease-in;
+}
+
+.flip-card.flip-out {
+  transform: rotateY(90deg);
+  opacity: 0.6;
 }
 
 .flip-card.c1 {
@@ -267,47 +275,95 @@ button {
   background: linear-gradient(160deg, #b8892b, #7d5a14);
 }
 
-.flip-card > span {
+.card-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dot.on {
+  background: #fff;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  /* 下からのぞくひつじに文字がかからないよう、下に余白 */
+  padding-bottom: 38%;
+}
+
+.card-body > span {
   display: block;
+  /* 言葉の途中で折り返さない（対応していない端末では通常の折り返し） */
+  word-break: auto-phrase;
+  text-wrap: balance;
   animation: rise 0.5s ease-out both;
 }
 
-.card-count {
-  font-size: 13px;
-  opacity: 0.75;
-}
-
 .card-main {
-  font-size: clamp(22px, 6.4vw, 28px);
+  font-size: clamp(21px, 6vw, 26px);
   font-weight: 700;
   line-height: 1.5;
-  animation-delay: 0.1s !important;
+  animation-delay: 0.15s !important;
 }
 
 .big-num {
   display: block;
-  margin: 4px 0;
-  font-size: clamp(48px, 15vw, 68px);
-  line-height: 1.1;
+  margin: 6px 0;
+  font-size: clamp(44px, 14vw, 64px);
+  line-height: 1.05;
+  white-space: nowrap;
   letter-spacing: -0.01em;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
 }
 
 .card-punch {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.6;
-  animation-delay: 0.35s !important;
+  opacity: 0.95;
+  animation-delay: 0.45s !important;
+}
+
+.card-foot {
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .card-note {
-  margin-top: auto;
-  font-size: 12px;
+  font-size: 11px;
   opacity: 0.75;
 }
 
 .card-next {
   font-size: 13px;
-  text-align: center;
-  opacity: 0.85;
+  opacity: 0.9;
+}
+
+/* 右下からのぞくひつじ（小物は答えに合わせて変わる） */
+.card-sheep {
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 72%;
+  height: auto;
+  transform: rotate(-8deg);
+  animation: peek 0.6s 0.5s ease-out both;
+  pointer-events: none;
 }
 
 /* ---- S4 タイプ発表（S5 の仮画面も同じ並び） ---- */
@@ -364,10 +420,16 @@ button {
   }
 }
 
-@keyframes card-in {
+@keyframes flip-in {
   from {
-    opacity: 0;
-    transform: scale(0.96);
+    transform: rotateY(-90deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes peek {
+  from {
+    transform: translate(30%, 30%) rotate(-8deg);
   }
 }
 

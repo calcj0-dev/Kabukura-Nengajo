@@ -284,15 +284,33 @@
   "cards": [
     {
       "id": "card1",
-      "fromQuestion": "q1_check"
+      "fromQuestion": "q1_check",
+      "peek": {
+        "q1_check_0": "sleepless",
+        "q1_check_1": "panic",
+        "q1_check_2": "none",
+        "q1_check_3": "gachiho"
+      }
     },
     {
       "id": "card2",
-      "fromQuestion": "q2_crash"
+      "fromQuestion": "q2_crash",
+      "peek": {
+        "q2_crash_0": "panic",
+        "q2_crash_1": "wolf",
+        "q2_crash_2": "gachiho",
+        "q2_crash_3": "lost"
+      }
     },
     {
       "id": "card3",
-      "fromQuestion": "q6_word"
+      "fromQuestion": "q6_word",
+      "peek": {
+        "q6_word_0": "gachiho",
+        "q6_word_1": "sheared",
+        "q6_word_2": "sheared",
+        "q6_word_3": "wolf"
+      }
     }
   ],
   "resolutions": [
