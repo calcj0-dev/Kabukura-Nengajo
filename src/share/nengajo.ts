@@ -6,7 +6,8 @@ import { t } from '../i18n';
 import type { Format } from '../session';
 import { drawSheepWithProp, loadSheep } from '../ui/props';
 
-export type NengajoInput = { format: Format; type: string; resolution: string };
+/** customText が空でなければ、resolution より優先する（抱負の自由入力） */
+export type NengajoInput = { format: Format; type: string; resolution: string; customText?: string };
 
 const COLOR = {
   paper: '#fffdf8',
@@ -29,7 +30,7 @@ export function displayUrl(url: string = import.meta.env.VITE_SITE_URL ?? ''): s
 }
 
 /** 年賀状に載せる文（T-04 で確かめる） */
-export function nengajoTexts(input: Pick<NengajoInput, 'type' | 'resolution'>) {
+export function nengajoTexts(input: Pick<NengajoInput, 'type' | 'resolution' | 'customText'>) {
   return {
     /** あいさつ。文言の改行の位置で、はがきは2行にする（横長は1行） */
     greeting: t('card.greeting').split('\n'),
@@ -38,7 +39,7 @@ export function nengajoTexts(input: Pick<NengajoInput, 'type' | 'resolution'>) {
     name: t('card.typeName', { type: t(`types.${input.type}`) }),
     tail: t('reveal.tail'),
     line: t(`typeLines.${input.type}`),
-    resolution: t('card.resolution', { text: t(`resolutions.${input.resolution}`) }),
+    resolution: t('card.resolution', { text: input.customText || t(`resolutions.${input.resolution}`) }),
     hashtag: t('card.hashtag'),
     note: t('card.note'),
     url: displayUrl(),
@@ -188,7 +189,8 @@ function resolutionBox(ctx: CanvasRenderingContext2D, s: string, x: number, y: n
   ctx.lineWidth = 2;
   ctx.strokeStyle = COLOR.gold;
   ctx.stroke();
-  text(ctx, s, x + w / 2, y + h / 2 + size * 0.36, { size, font: SANS, weight: 700, color: COLOR.ink, align: 'center', maxWidth: w - 40 });
+  const fs = fitSize(ctx, s, w - 48, size, SANS, 700);
+  text(ctx, s, x + w / 2, y + h / 2 + fs * 0.36, { size: fs, font: SANS, weight: 700, color: COLOR.ink, align: 'center' });
 }
 
 /** 梅の花（5枚の丸い花びら） */

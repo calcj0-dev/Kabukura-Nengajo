@@ -50,6 +50,8 @@ export function validateData(config: Config, messages: MessageTree): string[] {
 
   check(config.resolutions?.length === RESOLUTIONS, `resolutions: ${RESOLUTIONS} items`);
   for (const r of config.resolutions ?? []) check(has(`resolutions.${r}`), `resolutions.${r} missing`);
+  check(Number.isInteger(config.customResolution?.maxLength) && config.customResolution.maxLength > 0, 'customResolution.maxLength must be a positive integer');
+  check(has('resolutions.custom') && has('resolutions.customLabel'), 'resolutions.custom / customLabel missing');
 
   for (const [k, s] of Object.entries(SIZES)) {
     const got = config.cardSizes?.[k as keyof typeof SIZES];

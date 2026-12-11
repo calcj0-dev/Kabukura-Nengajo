@@ -137,7 +137,9 @@
     "r_nolook": "今年も口座を見ない",
     "r_grip": "握力を鍛える",
     "r_nohigh": "高値づかみをしない",
-    "r_nisa": "新NISA枠を埋める"
+    "r_nisa": "新NISA枠を埋める",
+    "custom": "自分で書く（{max}字まで）",
+    "customLabel": "自分で書く"
   },
   "card": {
     "greeting": "あけまして\nおめでとうございます",

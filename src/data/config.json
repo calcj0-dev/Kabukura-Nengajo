@@ -301,6 +301,9 @@
     "r_nohigh",
     "r_nisa"
   ],
+  "customResolution": {
+    "maxLength": 15
+  },
   "art": {
     "sheep_base": "assets/sheep_base.png",
     "sheep_lost": "assets/sheep_lost.png",

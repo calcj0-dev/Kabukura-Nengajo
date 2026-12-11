@@ -16,6 +16,7 @@ export type Config = {
   tieBreak: string;
   cards: Card[];
   resolutions: string[];
+  customResolution: { maxLength: number };
   art: { sheep_base: string; sheep_lost: string; lostUsesOriginal: boolean };
   cardSizes: { landscape: Size; postcard: Size };
   nameInput: boolean;
