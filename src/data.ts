@@ -64,6 +64,7 @@ export function validateData(config: Config, messages: MessageTree): string[] {
   check(config.nameInput === false, 'nameInput must be false');
   check(config.sounds?.enabledByDefault === false, 'sounds.enabledByDefault must be false');
   check(config.links?.portal?.startsWith(PORTAL), `links.portal must start with ${PORTAL}`);
+  check(has('privacy.title') && has('privacy.body') && has('privacy.close') && has('privacy.vercelPolicy') && config.links?.vercelPrivacy, 'privacy: texts or link missing');
   check(!FORBIDDEN_NAMES.test(JSON.stringify(messages)), 'messages must not contain Spotify / Wrapped');
 
   return errors;

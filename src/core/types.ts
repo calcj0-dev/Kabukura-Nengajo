@@ -24,7 +24,7 @@ export type Config = {
   sounds: { enabledByDefault: boolean; select: string; flip: string; reveal: string; done: string };
   hashtag: string;
   storageKey: string;
-  links: { portal: string; tameru: string; follow: string };
+  links: { portal: string; tameru: string; follow: string; vercelPrivacy: string };
 };
 
 /** 答え：各問で選んだ選択肢の番号（0〜3）。問の順に並ぶ */

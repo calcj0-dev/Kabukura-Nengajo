@@ -352,6 +352,7 @@
   "links": {
     "portal": "https://app-lab-rust.vercel.app/?utm_source=bakage&utm_medium=tool&utm_campaign=baka121",
     "tameru": "https://tameru-lovat.vercel.app/?utm_source=bakage&utm_medium=tool&utm_campaign=baka121",
-    "follow": "https://x.com/shooojp19"
+    "follow": "https://x.com/shooojp19",
+    "vercelPrivacy": "https://vercel.com/legal/privacy-policy"
   }
 }

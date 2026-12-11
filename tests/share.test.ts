@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { config } from '../src/data';
 import { nengajoTexts } from '../src/share/nengajo';
 import { fileName, shareText, xIntentUrl } from '../src/share/share';
+import { t } from '../src/i18n';
 
 describe('T-04 投稿文と年賀状の文', () => {
   it('投稿文にタイプ名とハッシュタグが入る（決定 #9 の文のまま）', () => {
@@ -44,5 +45,13 @@ describe('T-04 投稿文と年賀状の文', () => {
   it('保存する画像のファイル名は形ごと', () => {
     expect(fileName('landscape')).toBe('kabukura-nengajo-landscape.png');
     expect(fileName('postcard')).toBe('kabukura-nengajo-postcard.png');
+  });
+
+  it('プライバシー（U3・2026-12-11 決定）：書いた抱負を送らないこと、Vercel Analytics だけを使うことを書く', () => {
+    const body = t('privacy.body');
+    expect(body).toContain('自分で書いた抱負');
+    expect(body).toContain('Vercel Analytics');
+    expect(body).not.toMatch(/Google|GA4/);
+    expect(body.split('\n')).toHaveLength(4);
   });
 });

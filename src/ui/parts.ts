@@ -70,7 +70,10 @@ function openPrivacy(): void {
   dialog.append(
     h('div', { className: 'modal-panel' }, [
       h('h2', { className: 'modal-title', text: t('privacy.title'), attrs: { id: 'privacy-title' } }),
-      h('div', { className: 'modal-body' }, t('privacy.body').split('\n').map((p) => h('p', { text: p }))),
+      h('div', { className: 'modal-body' }, [
+        ...t('privacy.body').split('\n').map((p) => h('p', { text: p })),
+        h('p', {}, [externalLink(t('privacy.vercelPolicy'), config.links.vercelPrivacy)]),
+      ]),
       button(t('privacy.close'), close, 'btn btn-secondary'),
     ]),
   );
