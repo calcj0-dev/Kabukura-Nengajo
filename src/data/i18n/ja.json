@@ -147,7 +147,8 @@
     "hashtag": "#株クラ年賀状",
     "note": "ネタです。投資は自己責任で",
     "landscape": "横長（X用）",
-    "postcard": "はがき"
+    "postcard": "はがき",
+    "typeName": "「{type}」"
   },
   "actions": {
     "save": "画像を保存",

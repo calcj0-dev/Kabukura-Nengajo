@@ -327,7 +327,8 @@ button {
 
 .reveal-name {
   font-family: var(--serif);
-  font-size: clamp(26px, 8vw, 34px);
+  /* いちばん長いタイプ名（13字）が1行に収まる大きさ */
+  font-size: min(34px, calc((min(100vw, var(--app-width)) - 2 * var(--gutter)) / 13.5));
   line-height: 1.35;
   color: var(--red);
   animation: rise 0.5s 0.3s ease-out both;
@@ -391,4 +392,96 @@ button {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---- S5 年賀状 ---- */
+.segs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.seg {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-weight: 700;
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.seg[aria-pressed="true"] {
+  background: #fff;
+  color: var(--red);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 18px;
+}
+
+.nengajo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(60, 30, 10, 0.18);
+  background: #fffdf8;
+}
+
+.preview[data-format="landscape"] .nengajo {
+  aspect-ratio: 1200 / 675;
+}
+
+.preview[data-format="postcard"] .nengajo {
+  width: 72%;
+  aspect-ratio: 1181 / 1748;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--red);
+  color: var(--red);
+  background: #fff5f3;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--text);
 }

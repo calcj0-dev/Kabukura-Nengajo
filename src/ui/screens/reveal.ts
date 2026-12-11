@@ -4,7 +4,7 @@ import { t } from '../../i18n';
 import { session } from '../../session';
 import type { ScreenFactory } from '../app';
 import { button, h } from '../dom';
-import { sheepImg, topBar } from '../parts';
+import { sheepCanvas, topBar } from '../parts';
 
 export const revealScreen: ScreenFactory = (app) => {
   const type = session.type;
@@ -14,7 +14,7 @@ export const revealScreen: ScreenFactory = (app) => {
     h('div', { className: 'reveal-main' }, [
       h('p', { className: 'reveal-lead', text: t('reveal.lead') }),
       h('h1', { className: 'reveal-name' }, [h('span', { text: t(`types.${type}`) }), h('small', { text: t('reveal.tail') })]),
-      sheepImg(type, 'sheep reveal-sheep'),
+      sheepCanvas(type, 'sheep reveal-sheep'),
       h('p', { className: 'reveal-line', text: t(`typeLines.${type}`) }),
       button(t('reveal.toCard'), () => app.go('card'), 'btn btn-primary'),
     ]),
