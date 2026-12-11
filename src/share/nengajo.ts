@@ -31,7 +31,8 @@ export function displayUrl(url: string = import.meta.env.VITE_SITE_URL ?? ''): s
 /** 年賀状に載せる文（T-04 で確かめる） */
 export function nengajoTexts(input: Pick<NengajoInput, 'type' | 'resolution'>) {
   return {
-    greeting: t('card.greeting'),
+    /** あいさつ。文言の改行の位置で、はがきは2行にする（横長は1行） */
+    greeting: t('card.greeting').split('\n'),
     year: t('card.year'),
     lead: t('reveal.lead'),
     name: t('card.typeName', { type: t(`types.${input.type}`) }),
@@ -63,12 +64,14 @@ type Texts = ReturnType<typeof nengajoTexts>;
 
 function drawLandscape(ctx: CanvasRenderingContext2D, img: HTMLImageElement, input: NengajoInput, tx: Texts, w: number, h: number): void {
   frame(ctx, w, h, 18);
-  plumBranch(ctx, w - 40, 40, 1, 1);
+  plumBranch(ctx, w - 40, 40, 0.85, 1);
   mizuhiki(ctx, 500, 168, 260);
 
   // 見出し
-  text(ctx, tx.greeting, 70, 120, { size: 76, font: SERIF, weight: 700, color: COLOR.red });
-  text(ctx, tx.year, 70 + measure(ctx, tx.greeting, 76, SERIF, 700) + 28, 116, { size: 48, font: SERIF, weight: 700, color: COLOR.gold });
+  const greeting = tx.greeting.join('');
+  const gSize = fitSize(ctx, greeting, 760, 56, SERIF, 700);
+  text(ctx, greeting, 70, 108, { size: gSize, font: SERIF, weight: 700, color: COLOR.red });
+  text(ctx, tx.year, 70 + measure(ctx, greeting, gSize, SERIF, 700) + 22, 106, { size: 40, font: SERIF, weight: 700, color: COLOR.gold });
 
   // ひつじ
   drawSheepWithProp(ctx, img, input.type, 40, 130, 440, SANS);
@@ -95,13 +98,16 @@ function drawPostcard(ctx: CanvasRenderingContext2D, img: HTMLImageElement, inpu
   plumBranch(ctx, w - safe - 20, safe + 20, 0.9, 1);
 
   // 見出し（1字ずつ間をあける）
-  spaced(ctx, tx.greeting, w / 2, 300, 140, 40, SERIF, COLOR.red);
-  text(ctx, tx.year, w / 2, 405, { size: 72, font: SERIF, weight: 700, color: COLOR.gold, align: 'center' });
-  mizuhiki(ctx, w / 2 - 170, 440, 340);
+  const gMax = w - safe * 2 - 200;
+  const gSize = Math.min(...tx.greeting.map((g) => fitSize(ctx, g, gMax, 100, SERIF, 700)));
+  tx.greeting.forEach((g, i) => text(ctx, g, w / 2, 230 + i * (gSize + 22), { size: gSize, font: SERIF, weight: 700, color: COLOR.red, align: 'center' }));
+  const yearY = 230 + tx.greeting.length * (gSize + 22) + 50;
+  text(ctx, tx.year, w / 2, yearY, { size: 64, font: SERIF, weight: 700, color: COLOR.gold, align: 'center' });
+  mizuhiki(ctx, w / 2 - 170, yearY + 32, 340);
 
   // ひつじ
-  const box = 840;
-  drawSheepWithProp(ctx, img, input.type, (w - box) / 2, 470, box, SANS);
+  const box = 720;
+  drawSheepWithProp(ctx, img, input.type, (w - box) / 2, yearY + 50, box, SANS);
 
   // 文
   const maxW = w - safe * 2 - 120;
@@ -154,22 +160,14 @@ function fitText(
   color: string,
   align: CanvasTextAlign = 'left',
 ): void {
-  let fs = size;
-  while (fs > 20 && measure(ctx, s, fs, font, weight) > maxW) fs -= 2;
-  text(ctx, s, x, y, { size: fs, font, weight, color, align });
+  text(ctx, s, x, y, { size: fitSize(ctx, s, maxW, size, font, weight), font, weight, color, align });
 }
 
-/** 1字ずつ間をあけて中央にそろえる */
-function spaced(ctx: CanvasRenderingContext2D, s: string, cx: number, y: number, size: number, gap: number, font: string, color: string): void {
-  const chars = [...s];
-  ctx.font = `700 ${size}px ${font}`;
-  const widths = chars.map((c) => ctx.measureText(c).width);
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (chars.length - 1);
-  let x = cx - total / 2;
-  chars.forEach((c, i) => {
-    text(ctx, c, x, y, { size, font, weight: 700, color });
-    x += widths[i]! + gap;
-  });
+/** 幅に収まる文字の大きさ */
+function fitSize(ctx: CanvasRenderingContext2D, s: string, maxW: number, size: number, font: string, weight: number): number {
+  let fs = size;
+  while (fs > 20 && measure(ctx, s, fs, font, weight) > maxW) fs -= 2;
+  return fs;
 }
 
 /** 金の二重の枠 */

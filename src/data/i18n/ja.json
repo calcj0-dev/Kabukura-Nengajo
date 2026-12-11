@@ -140,7 +140,7 @@
     "r_nisa": "新NISA枠を埋める"
   },
   "card": {
-    "greeting": "謹賀新年",
+    "greeting": "あけまして\nおめでとうございます",
     "year": "2027",
     "you": "あなたは",
     "resolution": "今年の抱負：{text}",
