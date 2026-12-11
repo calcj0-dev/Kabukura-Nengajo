@@ -1,5 +1,5 @@
 // S5 年賀状（設計書 1.6・2章・6章）：プレビュー、［横長（X用）／はがき］、抱負を4つから選ぶか自分で書く
-// ［画像を保存］（選んでいる形）［X にポスト］（横長を添える）［もう一度］（設計書 2章・5.5）
+// ［画像を保存］（選んでいる形）［X にポスト］（横長を添える）［もう一度］［タイトルに戻る］（設計書 2章・5.5）
 
 import { track } from '../../analytics';
 import { sfx } from '../../audio';
@@ -136,11 +136,18 @@ export const cardScreen: ScreenFactory = (app) => {
     h('div', { className: 'actions' }, [
       button(t('actions.post'), post, 'btn btn-primary'),
       button(t('actions.save'), save, 'btn btn-secondary'),
-      button(t('actions.retry'), () => {
-        track('retry', {});
-        session.reset();
-        app.go('start');
-      }, 'link retry'),
+      h('div', { className: 'again' }, [
+        // もう一度：スタート画面を通らず、1問目から答え直す
+        button(t('actions.retry'), () => {
+          track('retry', {});
+          session.reset();
+          app.go('quiz');
+        }, 'link'),
+        button(t('actions.toStart'), () => {
+          session.reset();
+          app.go('start');
+        }, 'link'),
+      ]),
     ]),
     h('footer', { className: 'foot' }, [
       h('p', { className: 'disclaimer', text: t('card.note') }),
