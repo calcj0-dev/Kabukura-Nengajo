@@ -1,10 +1,11 @@
 // 画面に共通の部品
 
+import { track } from '../analytics';
 import { config } from '../data';
 import { t } from '../i18n';
 import { onSettingsChange, settings } from '../storage';
 import { APP_VERSION } from '../version';
-import { externalLink, h } from './dom';
+import { button, externalLink, h } from './dom';
 import { drawSheepWithProp, loadSheep, sheepUrl } from './props';
 
 const SPEAKER_ON =
@@ -42,9 +43,43 @@ export function sheepImg(typeId?: string, className = 'sheep'): HTMLImageElement
   return h('img', { className, attrs: { src: sheepUrl(typeId), alt: '', width: '512', height: '512', decoding: 'async' } });
 }
 
+export type LinkFrom = 'start' | 'card';
+
 /** まとめサイト（Ted App Lab）へのリンク（C2） */
-export function portalLink(): HTMLAnchorElement {
-  return externalLink(t('start.portal'), config.links.portal);
+export function portalLink(from: LinkFrom): HTMLAnchorElement {
+  return externalLink(t('start.portal'), config.links.portal, () => track('main_app_click', { target: 'portal', from }));
+}
+
+export function tameruLink(from: LinkFrom): HTMLAnchorElement {
+  return externalLink(t('actions.tameru'), config.links.tameru, () => track('main_app_click', { target: 'tameru', from }));
+}
+
+/** つくった人（X）へのリンク */
+export function followLink(from: LinkFrom, text = t('actions.follow')): HTMLAnchorElement {
+  return externalLink(text, config.links.follow, () => track('main_app_click', { target: 'follow', from }));
+}
+
+/** 「プライバシーについて」（設計書 M1・5.6）を開くリンク */
+export function privacyLink(): HTMLButtonElement {
+  return button(t('privacy.title'), openPrivacy, 'link');
+}
+
+function openPrivacy(): void {
+  const dialog = h('dialog', { className: 'modal', attrs: { 'aria-labelledby': 'privacy-title' } });
+  const close = () => dialog.close();
+  dialog.append(
+    h('div', { className: 'modal-panel' }, [
+      h('h2', { className: 'modal-title', text: t('privacy.title'), attrs: { id: 'privacy-title' } }),
+      h('div', { className: 'modal-body' }, t('privacy.body').split('\n').map((p) => h('p', { text: p }))),
+      button(t('privacy.close'), close, 'btn btn-secondary'),
+    ]),
+  );
+  dialog.addEventListener('close', () => dialog.remove());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) close();
+  });
+  document.body.append(dialog);
+  dialog.showModal();
 }
 
 /** ひつじと小物を描いた canvas（タイプ発表用） */

@@ -1,4 +1,6 @@
 import './style.css';
+import { initAnalytics } from './analytics';
+import { unlockAudio } from './audio';
 import { setLocale } from './i18n';
 import { session } from './session';
 import { createApp, type ScreenName } from './ui/app';
@@ -9,6 +11,10 @@ import { revealScreen } from './ui/screens/reveal';
 import { startScreen } from './ui/screens/start';
 
 setLocale('ja');
+initAnalytics();
+// iOS では利用者が触ったときに音を鳴らせるようにする
+document.addEventListener('pointerdown', unlockAudio, { capture: true });
+document.addEventListener('keydown', unlockAudio, { capture: true });
 
 const root = document.querySelector<HTMLElement>('#app');
 if (root) {

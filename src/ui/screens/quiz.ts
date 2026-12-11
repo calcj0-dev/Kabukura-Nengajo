@@ -1,5 +1,7 @@
 // S2 質問（設計書 1.1・1.2・2章）：1問ずつ。4択をタップすると0.2秒で次へ。「n/7」と［戻る］
 
+import { track } from '../../analytics';
+import { sfx } from '../../audio';
 import { config } from '../../data';
 import { t } from '../../i18n';
 import { session } from '../../session';
@@ -31,6 +33,8 @@ export const quizScreen: ScreenFactory = (app) => {
       button(t(`questions.${q.id}.options.${o.id}`), () => {
         if (locked) return;
         locked = true;
+        sfx.select();
+        track('answer', { q: i + 1, option: oi });
         options[oi]!.classList.add('chosen');
         timer = window.setTimeout(() => {
           session.answers.push(oi);

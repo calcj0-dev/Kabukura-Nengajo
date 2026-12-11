@@ -497,6 +497,10 @@ button {
   background: #fffdf8;
 }
 
+.nengajo:not([src]) {
+  visibility: hidden;
+}
+
 .preview[data-format="landscape"] .nengajo {
   aspect-ratio: 1200 / 675;
 }
@@ -586,4 +590,53 @@ button {
   background: #fff;
   border: 2px solid var(--line);
   color: var(--text);
+}
+
+.retry {
+  align-self: center;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 16px;
+}
+
+.credit {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ---- M1 プライバシー ---- */
+.modal {
+  width: min(92vw, 440px);
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  color: var(--text);
+}
+
+.modal::backdrop {
+  background: rgba(30, 20, 15, 0.45);
+}
+
+.modal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px 18px;
+}
+
+.modal-title {
+  font-size: 18px;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.7;
 }
