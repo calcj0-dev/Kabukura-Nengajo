@@ -4,7 +4,7 @@
 import { config } from '../data';
 import { t } from '../i18n';
 import type { Format } from '../session';
-import { drawSheepWithProp, loadSheep } from '../ui/props';
+import { drawSheep, loadSheep } from '../ui/sheep';
 
 /** customText が空でなければ、resolution より優先する（抱負の自由入力） */
 export type NengajoInput = { format: Format; type: string; resolution: string; customText?: string };
@@ -57,13 +57,13 @@ export async function renderNengajo(canvas: HTMLCanvasElement, input: NengajoInp
   const tx = nengajoTexts(input);
   ctx.fillStyle = COLOR.paper;
   ctx.fillRect(0, 0, w, h);
-  if (input.format === 'landscape') drawLandscape(ctx, img, input, tx, w, h);
-  else drawPostcard(ctx, img, input, tx, w, h);
+  if (input.format === 'landscape') drawLandscape(ctx, img, tx, w, h);
+  else drawPostcard(ctx, img, tx, w, h);
 }
 
 type Texts = ReturnType<typeof nengajoTexts>;
 
-function drawLandscape(ctx: CanvasRenderingContext2D, img: HTMLImageElement, input: NengajoInput, tx: Texts, w: number, h: number): void {
+function drawLandscape(ctx: CanvasRenderingContext2D, img: HTMLImageElement, tx: Texts, w: number, h: number): void {
   frame(ctx, w, h, 18);
   plumBranch(ctx, w - 40, 40, 0.85, 1);
   mizuhiki(ctx, 500, 168, 260);
@@ -75,7 +75,7 @@ function drawLandscape(ctx: CanvasRenderingContext2D, img: HTMLImageElement, inp
   text(ctx, tx.year, 70 + measure(ctx, greeting, gSize, SERIF, 700) + 22, 106, { size: 40, font: SERIF, weight: 700, color: COLOR.gold });
 
   // ひつじ
-  drawSheepWithProp(ctx, img, input.type, 40, 130, 440, SANS);
+  drawSheep(ctx, img, 50, 140, 430);
 
   // 文
   const x = 500;
@@ -93,7 +93,7 @@ function drawLandscape(ctx: CanvasRenderingContext2D, img: HTMLImageElement, inp
 }
 
 /** はがき（100×148mm を 300dpi）。端から 5mm（約60px）の内側に文字を収める */
-function drawPostcard(ctx: CanvasRenderingContext2D, img: HTMLImageElement, input: NengajoInput, tx: Texts, w: number, h: number): void {
+function drawPostcard(ctx: CanvasRenderingContext2D, img: HTMLImageElement, tx: Texts, w: number, h: number): void {
   const safe = 60;
   frame(ctx, w, h, safe);
   plumBranch(ctx, w - safe - 20, safe + 20, 0.9, 1);
@@ -107,8 +107,8 @@ function drawPostcard(ctx: CanvasRenderingContext2D, img: HTMLImageElement, inpu
   mizuhiki(ctx, w / 2 - 170, yearY + 32, 340);
 
   // ひつじ
-  const box = 720;
-  drawSheepWithProp(ctx, img, input.type, (w - box) / 2, yearY + 50, box, SANS);
+  const box = 640;
+  drawSheep(ctx, img, (w - box) / 2, yearY + 40, box);
 
   // 文
   const maxW = w - safe * 2 - 120;

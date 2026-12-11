@@ -40,6 +40,8 @@ export function validateData(config: Config, messages: MessageTree): string[] {
 
   check(typeIds.length === TYPES && new Set(typeIds).size === TYPES, `types: ${TYPES} unique types`);
   for (const t of typeIds) check(has(`types.${t}`) && has(`typeLines.${t}`), `types.${t}: name or line missing`);
+  for (const t of config.types ?? []) check(/^img\/[\w-]+\.(webp|png)$/.test(t.art ?? ''), `types.${t.id}.art must be img/<name>.webp|png`);
+  check(/^img\/[\w-]+\.(webp|png)$/.test(config.art?.base ?? ''), 'art.base must be img/<name>.webp|png');
 
   check(config.cards?.length === CARDS, `cards: ${CARDS} cards`);
   for (const c of config.cards ?? []) {

@@ -6,7 +6,7 @@ import { t } from '../i18n';
 import { onSettingsChange, settings } from '../storage';
 import { APP_VERSION } from '../version';
 import { button, externalLink, h } from './dom';
-import { drawSheepWithProp, loadSheep, sheepUrl } from './props';
+import { drawSheep, loadSheep, sheepUrl } from './sheep';
 
 const SPEAKER_ON =
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -85,13 +85,13 @@ function openPrivacy(): void {
   dialog.showModal();
 }
 
-/** ひつじと小物を描いた canvas（タイプ発表用） */
+/** タイプのひつじを描いた canvas（タイプ発表・カードの隅） */
 export function sheepCanvas(typeId: string, className = 'sheep'): HTMLCanvasElement {
-  const size = 640;
+  const size = config.art.size;
   const canvas = h('canvas', { className, attrs: { width: String(size), height: String(size), 'aria-hidden': 'true' } });
   void loadSheep(typeId).then((img) => {
     const ctx = canvas.getContext('2d');
-    if (ctx) drawSheepWithProp(ctx, img, typeId, 0, 0, size);
+    if (ctx) drawSheep(ctx, img, 0, 0, size);
   });
   return canvas;
 }

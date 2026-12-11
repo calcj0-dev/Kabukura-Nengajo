@@ -1,4 +1,5 @@
 // T-01 データの検査（設計書 4章・7.1）：sim/validate.mjs の「1.」と同じ。壊したデータで止まる
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { assertValid, config, messagesByLocale, validateData } from '../src/data';
 import type { Config } from '../src/core/types';
@@ -62,5 +63,12 @@ describe('T-01 データの検査', () => {
     const c = clone(config);
     c.cards[0]!.peek.q1_check_2 = 'unicorn';
     expect(() => assertValid(c, ja)).toThrow(/cards\.card1\.peek\.q1_check_2/);
+  });
+
+  it('タイプごとのひつじの絵と基本の絵が public/ にある', () => {
+    for (const art of [...config.types.map((t) => t.art), config.art.base]) {
+      expect(existsSync(new URL(`../public/${art}`, import.meta.url)), art).toBe(true);
+    }
+    expect(new Set(config.types.map((t) => t.art)).size).toBe(8);
   });
 });

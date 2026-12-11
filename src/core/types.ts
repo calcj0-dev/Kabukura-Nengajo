@@ -4,8 +4,9 @@ export type TypeId = string;
 
 export type Option = { id: string; points: Record<TypeId, number> };
 export type Question = { id: string; options: Option[] };
-export type SheepType = { id: TypeId; art: string; prop: string };
-/** peek：答えごとに、カードの隅からのぞくひつじの小物（タイプの id。none は小物なし） */
+/** art：そのタイプのひつじの絵（public/ からの位置） */
+export type SheepType = { id: TypeId; art: string };
+/** peek：答えごとに、カードの隅からのぞくひつじ（タイプの id。none は基本の絵） */
 export type Card = { id: string; fromQuestion: string; peek: Record<string, string> };
 export type Size = { w: number; h: number; use: string };
 
@@ -18,7 +19,8 @@ export type Config = {
   cards: Card[];
   resolutions: string[];
   customResolution: { maxLength: number };
-  art: { sheep_base: string; sheep_lost: string; lostUsesOriginal: boolean };
+  /** base：スタート画面などの基本の絵。size：タイプの絵の大きさ（正方形） */
+  art: { base: string; size: number };
   cardSizes: { landscape: Size; postcard: Size };
   nameInput: boolean;
   sounds: { enabledByDefault: boolean; select: string; flip: string; reveal: string; done: string };

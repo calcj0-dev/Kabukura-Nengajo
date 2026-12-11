@@ -241,43 +241,35 @@
   "types": [
     {
       "id": "sleepless",
-      "art": "sheep_base",
-      "prop": "sleepless"
+      "art": "img/sleepless.webp"
     },
     {
       "id": "gachiho",
-      "art": "sheep_base",
-      "prop": "gachiho"
+      "art": "img/gachiho.webp"
     },
     {
       "id": "herd",
-      "art": "sheep_base",
-      "prop": "herd"
+      "art": "img/herd.webp"
     },
     {
       "id": "panic",
-      "art": "sheep_base",
-      "prop": "panic"
+      "art": "img/panic.webp"
     },
     {
       "id": "wolf",
-      "art": "sheep_base",
-      "prop": "wolf"
+      "art": "img/wolf.webp"
     },
     {
       "id": "sheared",
-      "art": "sheep_base",
-      "prop": "sheared"
+      "art": "img/sheared.webp"
     },
     {
       "id": "early",
-      "art": "sheep_base",
-      "prop": "early"
+      "art": "img/early.webp"
     },
     {
       "id": "lost",
-      "art": "sheep_base",
-      "prop": "lost"
+      "art": "img/lost.webp"
     }
   ],
   "tieBreak": "typesOrder",
@@ -323,9 +315,8 @@
     "maxLength": 15
   },
   "art": {
-    "sheep_base": "assets/sheep_base.png",
-    "sheep_lost": "assets/sheep_lost.png",
-    "lostUsesOriginal": true
+    "base": "img/sheep_base.png",
+    "size": 1024
   },
   "cardSizes": {
     "landscape": {
